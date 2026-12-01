@@ -184,12 +184,12 @@
     <button type="submit" class="fullWidth">Submit</button>
 </form>
 <script>
-    fetch(`https://opensheet.elk.sh/${sheetID}/Characters`)
+    fetch(`https://opensheet.de-luxe-cornsnakes.workers.dev/${sheetID}/Characters`)
     .then((response) => response.json())
     .then((characterData) => {
         storedCharacters = [...characterData];
 
-        fetch(`https://opensheet.elk.sh/${sheetID}/Partners`)
+        fetch(`https://opensheet.de-luxe-cornsnakes.workers.dev/${sheetID}/Partners`)
         .then((response) => response.json())
         .then((partnerData) => {
             storedPartners = [...partnerData];
