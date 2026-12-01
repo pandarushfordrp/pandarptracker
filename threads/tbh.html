@@ -228,10 +228,10 @@
     //set class variables
     let $container = $('#threads--rows');
 
-    fetch(`https://opensheet.elk.sh/${sheetID}/Threads`)
+    fetch(`https://opensheet.de-luxe-cornsnakes.workers.dev/${sheetID}/Threads`)
     .then((response) => response.json())
     .then((threadData) => {
-        fetch(`https://opensheet.elk.sh/${sheetID}/Sites`)
+        fetch(`https://opensheet.de-luxe-cornsnakes.workers.dev/${sheetID}/Sites`)
         .then((response) => response.json())
         .then((siteData) => {
             let siteObject = siteName !== 'all' ? siteData.filter(item => item.Site === siteName) : siteData;
