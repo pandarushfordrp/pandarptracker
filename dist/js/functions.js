@@ -28,7 +28,7 @@ function setTheme() {
     }
 }
 function initMenus() {
-    fetch(`https://opensheet.elk.sh/${sheetID}/Sites`)
+    fetch(`https://opensheet.de-luxe-cornsnakes.workers.dev/${sheetID}/Sites`)
         .then((response) => response.json())
         .then((data) => {
             storedSites = [...data];
@@ -150,17 +150,17 @@ function initIndex(sites) {
         else if(a.Site > b.Site) return 1;
         else return 0;
     });
-    fetch(`https://opensheet.elk.sh/${sheetID}/Characters`)
+    fetch(`https://opensheet.de-luxe-cornsnakes.workers.dev/${sheetID}/Characters`)
         .then((response) => response.json())
         .then((characterData) => {
             storedCharacters = [...characterData];
 
-            fetch(`https://opensheet.elk.sh/${sheetID}/Threads`)
+            fetch(`https://opensheet.de-luxe-cornsnakes.workers.dev/${sheetID}/Threads`)
                 .then((response) => response.json())
                 .then((threadData) => {
                     storedThreads = [...threadData];
 
-                    fetch(`https://opensheet.elk.sh/${sheetID}/Writing`)
+                    fetch(`https://opensheet.de-luxe-cornsnakes.workers.dev/${sheetID}/Writing`)
                         .then((response) => response.json())
                         .then((recordData) => {
                             storedRecords = [...recordData];
@@ -1245,7 +1245,7 @@ function submitCharacter(form) {
     });
 
     //combine data where needed
-    fetch(`https://opensheet.elk.sh/${sheetID}/Characters`)
+    fetch(`https://opensheet.de-luxe-cornsnakes.workers.dev/${sheetID}/Characters`)
         .then((response) => response.json())
         .then((characterData) => {
             let existing = characterData.filter(item => item.Character === title);
