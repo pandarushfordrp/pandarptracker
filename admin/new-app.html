@@ -138,12 +138,12 @@
 </form>
 <script>
     let storedApps = [];
-    fetch(`https://opensheet.elk.sh/${sheetID}/Characters`)
+    fetch(`https://opensheet.de-luxe-cornsnakes.workers.dev/${sheetID}/Characters`)
     .then((response) => response.json())
     .then((charData) => {
         storedCharacters = [...charData];
         
-        fetch(`https://opensheet.elk.sh/${sheetID}/Freeforms`)
+        fetch(`https://opensheet.de-luxe-cornsnakes.workers.dev/${sheetID}/Freeforms`)
         .then((response) => response.json())
         .then((appData) => {
             storedApps = [...appData];
