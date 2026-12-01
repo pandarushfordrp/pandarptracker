@@ -189,12 +189,12 @@
 </form>
 <script>
 
-    fetch(`https://opensheet.elk.sh/${sheetID}/Tagging`)
+    fetch(`https://opensheet.de-luxe-cornsnakes.workers.dev/${sheetID}/Tagging`)
     .then((response) => response.json())
     .then((tagData) => {
         storedTags = [...tagData];
 
-        fetch(`https://opensheet.elk.sh/${sheetID}/Partners`)
+        fetch(`https://opensheet.de-luxe-cornsnakes.workers.dev/${sheetID}/Partners`)
         .then((response) => response.json())
         .then((partnerData) => {
             storedPartners = [...partnerData];
