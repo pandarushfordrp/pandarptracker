@@ -197,6 +197,37 @@
     });
 </script>
                     <div class="charts--thread-status charts--breakdown">
+    <h2>like animals</h2>
+    <canvas id="la"></canvas>
+</div>
+<script>
+    fetch(`https://opensheet.de-luxe-cornsnakes.workers.dev/${sheetID}/Threads`)
+    .then((response) => response.json())
+    .then((threadData) => {
+        fetch(`https://opensheet.de-luxe-cornsnakes.workers.dev/${sheetID}/Sites`)
+        .then((response) => response.json())
+        .then((siteData) => {
+            //set overall variables
+            let siteName = 'like animals';
+            let siteObject = siteName !== 'all' ? siteData.filter(item => item.Site === siteName) : siteData;
+            let threadStats = createThreadStats(threadData, siteObject, siteName, siteData);
+
+            /*Thread Status*/
+            new Chart(document.getElementById('dod'), {
+                ...chartOptions,
+                data: {
+                    labels: threadStats[0].status.tags.map(item => item.toUpperCase()),
+                    datasets: [{
+                        data: threadStats[0].status.totals,
+                        ...datasetOptions
+                    }]
+                },
+            });
+        });
+    });
+</script>
+                    
+                    <div class="charts--thread-status charts--breakdown">
     <h2>kink</h2>
     <canvas id="kink"></canvas>
 </div>
